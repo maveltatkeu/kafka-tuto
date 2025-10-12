@@ -5,23 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5abbfd2f-6738-4b4e-9443-082176c193c7" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/KafkaConsumerApp/src/main/java/com/kafka/sample/kafkaconsumerapp/KafkaConsumerService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/KafkaConsumerApp/src/main/resources/application.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/KafkaProducerApp/src/main/java/com/kafka/sample/kafkaproducerapp/KafkaProducerService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/KafkaProducerApp/src/main/resources/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-certs/Instructions Génération du CA avec OpenSSL.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-certs/Instructions Truststore .md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafkfa-prod/src/main/java/com/luwings/kafkfaprod/config/KafkaConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafkfa-prod/src/main/java/com/luwings/kafkfaprod/controller/StudentController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafkfa-prod/src/main/java/com/luwings/kafkfaprod/model/Student.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafkfa-prod/src/main/java/com/luwings/kafkfaprod/service/StudentConsume.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafkfa-prod/src/main/java/com/luwings/kafkfaprod/service/StudentProduce.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafkfa-prod/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-certs/Configuration du Cluster Kafka Sécurisé.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/logs/students-app.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/students-app.log" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -183,7 +168,7 @@
       <updated>1756798758713</updated>
       <workItem from="1756798759933" duration="10274000" />
       <workItem from="1760031178121" duration="7494000" />
-      <workItem from="1760068490418" duration="15087000" />
+      <workItem from="1760068490418" duration="17319000" />
     </task>
     <servers />
   </component>
