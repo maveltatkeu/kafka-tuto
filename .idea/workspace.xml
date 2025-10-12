@@ -5,23 +5,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5abbfd2f-6738-4b4e-9443-082176c193c7" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/kafka-retry/docker-compose.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-retry/src/main/java/org/example/kafkaretry/config/KafkaConsumerConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-retry/src/main/java/org/example/kafkaretry/config/KafkaProducerConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-retry/src/main/java/org/example/kafkaretry/config/KafkaTopicsConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-retry/src/main/java/org/example/kafkaretry/controller/StudentController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-retry/src/main/java/org/example/kafkaretry/model/Student.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-retry/src/main/java/org/example/kafkaretry/service/RetryScheduler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-retry/src/main/java/org/example/kafkaretry/service/StudentProcessor.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-retry/src/main/java/org/example/kafkaretry/service/StudentsListener.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-retry/src/main/java/org/example/kafkaretry/util/CsvReaderUtils.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-retry/src/main/java/org/example/kafkaretry/util/KafkaPublishers.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-retry/src/main/resources/logback-spring.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/kafka-retry/src/main/resources/students.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/KafkaConsumerApp/src/main/java/com/kafka/sample/kafkaconsumerapp/KafkaConsumerService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/KafkaConsumerApp/src/main/resources/application.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/KafkaProducerApp/src/main/java/com/kafka/sample/kafkaproducerapp/KafkaProducerService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/KafkaProducerApp/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-certs/Instructions Génération du CA avec OpenSSL.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-certs/Instructions Truststore .md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafkfa-prod/src/main/java/com/luwings/kafkfaprod/config/KafkaConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafkfa-prod/src/main/java/com/luwings/kafkfaprod/controller/StudentController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafkfa-prod/src/main/java/com/luwings/kafkfaprod/model/Student.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafkfa-prod/src/main/java/com/luwings/kafkfaprod/service/StudentConsume.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafkfa-prod/src/main/java/com/luwings/kafkfaprod/service/StudentProduce.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafkfa-prod/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/kafka-retry/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/kafka-retry/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/kafka-retry/src/main/java/org/example/kafkaretry/KafkaRetryApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/kafka-retry/src/main/java/org/example/kafkaretry/KafkaApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/kafka-retry/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/kafka-retry/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/students-app.log" beforeDir="false" afterPath="$PROJECT_DIR$/logs/students-app.log" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,13 +38,34 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;maveltatkeu&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/maveltatkeu/kafka-tuto.git&quot;,
+    &quot;accountId&quot;: &quot;5d5ce5a1-6478-41bf-8b27-1ff66662ea17&quot;
+  }
+}</component>
+  <component name="HttpClientEndpointsTabState">
+    <option name="cachedRequestData" value="&lt;CachedHttpClientTabRequests&gt;&#10;  &lt;entry key=&quot;baa220a9d38cbb2a9342641d5b00768ecdce7f06&quot; value=&quot;###&amp;#10;POST http://localhost:8081/api/v1/students&amp;#10;Content-Type: application/json&amp;#10;&amp;#10;{&amp;#10;  &amp;quot;id&amp;quot;: &amp;quot;&amp;quot;,&amp;#10;  &amp;quot;firstName&amp;quot;: &amp;quot;&amp;quot;,&amp;#10;  &amp;quot;lastName&amp;quot;: &amp;quot;&amp;quot;,&amp;#10;  &amp;quot;email&amp;quot;: &amp;quot;&amp;quot;&amp;#10;}&quot; /&gt;&#10;&lt;/CachedHttpClientTabRequests&gt;" />
+  </component>
+  <component name="HttpClientOnboardingState">{
+  &quot;isOnboardingCommentShown&quot;: true
+}</component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 8
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
   <component name="ProjectId" id="328OVjoDLHYPkgeBVXjDjzhxzTQ" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -58,35 +79,88 @@
     "RequestMappingsPanelWidth1": "75",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "Spring Boot.KafkaApplication.executor": "Debug",
+    "RunOnceActivity.git.unshallow": "true",
+    "Spring Boot.ConsumerApplication.executor": "Run",
+    "Spring Boot.KafkaApplication.executor": "Run",
+    "Spring Boot.ProducerApplication.executor": "Run",
     "database.data.extractors.current.export.id": "CSV-Groovy.csv.groovy",
     "database.data.extractors.current.id": "CSV-Groovy.csv.groovy",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/mavel.tatkeu.mbiakop/OneDrive - Accenture/Documents/PROJECTS/Kafka/kafka-tuto/kafka-retry/src/main/java/org/example/kafkaretry",
+    "last_opened_file_path": "C:/Users/mavel.tatkeu.mbiakop/OneDrive - Accenture/Documents/PROJECTS/Kafka/kafka-tuto/kafka-certs",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.sourceCode.JAVA",
+    "run.configurations.included.in.services": "true",
+    "settings.editor.selected.configurable": "editor.preferences.fonts.default",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
+      <recent name="com.partenairedecode.producer.dtos" />
+      <recent name="com.partenairedecode.producer.dto" />
       <recent name="org.example.kafkaretry.model" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\kafka-certs" />
+      <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\consumer\src\main\java\com\partenairedecode\consumer" />
+      <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\consumer\src\main\resources" />
+      <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\producer\src\main\resources" />
       <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\kafka-retry\src\main\java\org\example\kafkaretry" />
-      <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\kafka-retry\src\main\resources" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunDashboard">
+    <option name="configurationTypes">
+      <set>
+        <option value="KtorApplicationConfigurationType" />
+        <option value="MicronautRunConfigurationType" />
+        <option value="QuarkusRunConfigurationType" />
+        <option value="SpringBootApplicationConfigurationType" />
+      </set>
+    </option>
+    <option name="configurationStatuses">
+      <map>
+        <entry key="SpringBootApplicationConfigurationType">
+          <value>
+            <map>
+              <entry key="ConsumerApplication" value="STOPPED" />
+              <entry key="KafkaApplication" value="STOPPED" />
+              <entry key="ProducerApplication" value="STOPPED" />
+            </map>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="RunManager" selected="Spring Boot.ProducerApplication">
+    <configuration name="ConsumerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="consumer" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.partenairedecode.consumer.ConsumerApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="KafkaApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="kafka-retry-dlq" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="org.example.kafkaretry.KafkaApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="KafkaDemoApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="kafka-demo" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.javatechie.KafkaDemoApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ProducerApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="producer" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.partenairedecode.producer.ProducerApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -108,6 +182,8 @@
       <option name="presentableId" value="Default" />
       <updated>1756798758713</updated>
       <workItem from="1756798759933" duration="10274000" />
+      <workItem from="1760031178121" duration="7494000" />
+      <workItem from="1760068490418" duration="15087000" />
     </task>
     <servers />
   </component>
