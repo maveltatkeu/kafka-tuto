@@ -4,20 +4,32 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5abbfd2f-6738-4b4e-9443-082176c193c7" name="Changes" comment="instructions">
-      <change afterPath="$PROJECT_DIR$/Kafka-Connect/avro/student.avsc" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Kafka-Connect/connectors/jdbc-postgres-source.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Kafka-Connect/docker-compose.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Kafka-Connect/initdb/init.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Kafka-Connect/student-producer/src/main/java/com/kafka/sample/studentproducer/KafkaProducerConfig.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Kafka-Connect/student-producer/src/main/java/com/kafka/sample/studentproducer/Student.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Kafka-Connect/student-producer/src/main/java/com/kafka/sample/studentproducer/StudentController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Kafka-Connect/student-producer/src/main/java/com/kafka/sample/studentproducer/StudentProducer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Kafka-Connect/student-producer/src/main/resources/application.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/secure-kafka-stack.zip" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/secure-kafka-stack/student-producer/src/main/java/com/example/producer/StudentProducer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/kafka-certs/Docker-compose-secured-Kafka.md" beforeDir="false" afterPath="$PROJECT_DIR$/kafka-certs/Docker-compose-secured-Kafka.md" afterDir="false" />
+    <list default="true" id="5abbfd2f-6738-4b4e-9443-082176c193c7" name="Changes" comment="Secured Kafka">
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaConsumerApp/.gitattributes" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaConsumerApp/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaConsumerApp/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaConsumerApp/mvnw" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaConsumerApp/mvnw.cmd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaConsumerApp/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaConsumerApp/src/main/java/com/kafka/sample/kafkaconsumerapp/KafkaConsumerAppApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaConsumerApp/src/main/java/com/kafka/sample/kafkaconsumerapp/KafkaConsumerService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaConsumerApp/src/main/resources/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaConsumerApp/src/main/resources/application.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaConsumerApp/src/test/java/com/kafka/sample/kafkaconsumerapp/KafkaConsumerAppApplicationTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaProducerApp/.gitattributes" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaProducerApp/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaProducerApp/.mvn/wrapper/maven-wrapper.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaProducerApp/mvnw" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaProducerApp/mvnw.cmd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaProducerApp/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaProducerApp/src/main/java/com/kafka/sample/kafkaproducerapp/KafkaProducerAppApplication.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaProducerApp/src/main/java/com/kafka/sample/kafkaproducerapp/KafkaProducerService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaProducerApp/src/main/resources/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaProducerApp/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/KafkaProducerApp/src/test/java/com/kafka/sample/kafkaproducerapp/KafkaProducerAppApplicationTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/ReadMe.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/docker-compose.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/kafka-secure-setup/scripts/generate-kafka-security.sh" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -76,6 +88,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
+    "SHELLCHECK.PATH": "C:\\Users\\mavel.tatkeu.mbiakop\\AppData\\Roaming\\JetBrains\\IntelliJIdea2025.2\\plugins\\Shell Script\\shellcheck.exe",
     "Spring Boot.ConsumerApplication.executor": "Run",
     "Spring Boot.KafkaApplication.executor": "Run",
     "Spring Boot.ProducerApplication.executor": "Run",
@@ -84,7 +97,7 @@
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/mavel.tatkeu.mbiakop/OneDrive - Accenture/Documents/PROJECTS/Kafka/kafka-tuto",
+    "last_opened_file_path": "C:/Users/mavel.tatkeu.mbiakop/OneDrive - Accenture/Documents/PROJECTS/Kafka/kafka-tuto/kafka-secure-setup",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -102,11 +115,11 @@
       <recent name="org.example.kafkaretry.model" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\kafka-secure-setup" />
       <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto" />
       <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\kafka-certs" />
       <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\consumer\src\main\java\com\partenairedecode\consumer" />
       <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\consumer\src\main\resources" />
-      <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\producer\src\main\resources" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -134,9 +147,23 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="KafkaConsumerAppApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="KafkaConsumerApp" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.kafka.sample.kafkaconsumerapp.KafkaConsumerAppApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="KafkaDemoApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="kafka-demo" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.javatechie.KafkaDemoApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="KafkaProducerAppApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="KafkaProducerApp" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.kafka.sample.kafkaproducerapp.KafkaProducerAppApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
@@ -166,7 +193,7 @@
       <updated>1756798758713</updated>
       <workItem from="1756798759933" duration="10274000" />
       <workItem from="1760031178121" duration="7494000" />
-      <workItem from="1760068490418" duration="35100000" />
+      <workItem from="1760068490418" duration="37026000" />
     </task>
     <task id="LOCAL-00001" summary="instructions">
       <option name="closed" value="true" />
@@ -184,7 +211,15 @@
       <option name="project" value="LOCAL" />
       <updated>1760282252496</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Secured Kafka">
+      <option name="closed" value="true" />
+      <created>1760621609539</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1760621609539</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -192,7 +227,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="instructions" />
-    <option name="LAST_COMMIT_MESSAGE" value="instructions" />
+    <MESSAGE value="Secured Kafka" />
+    <option name="LAST_COMMIT_MESSAGE" value="Secured Kafka" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

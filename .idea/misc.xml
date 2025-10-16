@@ -8,6 +8,8 @@
         <option value="$PROJECT_DIR$/kafka-Error HandlingRetry Strategies DLQ JavaTechie/pom.xml" />
         <option value="$PROJECT_DIR$/producer/pom.xml" />
         <option value="$PROJECT_DIR$/consumer/pom.xml" />
+        <option value="$PROJECT_DIR$/kafka-secure-setup/KafkaProducerApp/pom.xml" />
+        <option value="$PROJECT_DIR$/kafka-secure-setup/KafkaConsumerApp/pom.xml" />
       </list>
     </option>
   </component>
