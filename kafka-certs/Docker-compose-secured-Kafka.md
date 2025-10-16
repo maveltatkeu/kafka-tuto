@@ -499,6 +499,274 @@ This setup ensures end-to-end encryption and authentication between:
 * Producers/Consumers
 * Admin clients
 
+#### Now we’ll complete your secure Kafka ecosystem by adding Kafka Connect, fully integrated with SSL + SASL/SCRAM security and the Schema Registry (also secure), and we’ll connect it to a PostgreSQL database to demonstrate a secure data ingestion pipeline.
+
+### 🧱 Final Architecture Overview
+
+Here’s what your final secure stack will include:
+```scss
+PostgreSQL → Kafka Connect → Kafka (SASL_SSL) → Schema Registry (HTTPS)
+```
+* ✅ Fully encrypted (SSL/TLS)
+* ✅ Authenticated (SASL/SCRAM)
+* ✅ Schema-aware ingestion using Avro via Schema Registry
+
+### 🐳 Full `docker-compose.yml`
+Below is the extended configuration — add Kafka Connect and PostgreSQL to your existing stack:
+```yaml
+version: '3.8'
+
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.0
+    container_name: zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+
+      KAFKA_LISTENERS: SASL_SSL://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: SASL_SSL://kafka:9092
+      KAFKA_SECURITY_INTER_BROKER_PROTOCOL: SASL_SSL
+      KAFKA_SASL_ENABLED_MECHANISMS: SCRAM-SHA-512
+      KAFKA_SASL_MECHANISM_INTER_BROKER_PROTOCOL: SCRAM-SHA-512
+
+      KAFKA_OPTS: "-Djava.security.auth.login.config=/etc/kafka/server_jaas.conf"
+
+      KAFKA_SSL_KEYSTORE_FILENAME: kafka.broker.keystore.jks
+      KAFKA_SSL_KEYSTORE_CREDENTIALS: broker_creds
+      KAFKA_SSL_KEY_CREDENTIALS: broker_key_creds
+      KAFKA_SSL_TRUSTSTORE_FILENAME: kafka.broker.truststore.jks
+      KAFKA_SSL_TRUSTSTORE_CREDENTIALS: broker_trust_creds
+      KAFKA_SSL_CLIENT_AUTH: required
+
+      KAFKA_AUTHORIZER_CLASS_NAME: kafka.security.authorizer.AclAuthorizer
+      KAFKA_ALLOW_EVERYONE_IF_NO_ACL_FOUND: false
+      KAFKA_SUPER_USERS: User:admin
+
+    volumes:
+      - ./secrets:/etc/kafka/secrets
+      - ./config/server_jaas.conf:/etc/kafka/server_jaas.conf
+
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.6.0
+    container_name: schema-registry
+    depends_on:
+      - kafka
+    ports:
+      - "8081:8081"
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_LISTENERS: https://0.0.0.0:8081
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: SASL_SSL://kafka:9092
+      SCHEMA_REGISTRY_KAFKASTORE_SECURITY_PROTOCOL: SASL_SSL
+      SCHEMA_REGISTRY_KAFKASTORE_SASL_MECHANISM: SCRAM-SHA-512
+      SCHEMA_REGISTRY_KAFKASTORE_SSL_TRUSTSTORE_LOCATION: /etc/kafka/secrets/kafka.broker.truststore.jks
+      SCHEMA_REGISTRY_KAFKASTORE_SSL_TRUSTSTORE_PASSWORD: password
+      SCHEMA_REGISTRY_KAFKASTORE_SSL_KEYSTORE_LOCATION: /etc/kafka/secrets/kafka.broker.keystore.jks
+      SCHEMA_REGISTRY_KAFKASTORE_SSL_KEYSTORE_PASSWORD: password
+      SCHEMA_REGISTRY_KAFKASTORE_SSL_KEY_PASSWORD: password
+      SCHEMA_REGISTRY_KAFKASTORE_SASL_JAAS_CONFIG: >
+        org.apache.kafka.common.security.scram.ScramLoginModule required
+        username="admin"
+        password="admin-secret";
+      SCHEMA_REGISTRY_SSL_KEYSTORE_LOCATION: /etc/kafka/secrets/kafka.broker.keystore.jks
+      SCHEMA_REGISTRY_SSL_KEYSTORE_PASSWORD: password
+      SCHEMA_REGISTRY_SSL_KEY_PASSWORD: password
+      SCHEMA_REGISTRY_SSL_TRUSTSTORE_LOCATION: /etc/kafka/secrets/kafka.broker.truststore.jks
+      SCHEMA_REGISTRY_SSL_TRUSTSTORE_PASSWORD: password
+      SCHEMA_REGISTRY_SSL_CLIENT_AUTH: true
+    volumes:
+      - ./secrets:/etc/kafka/secrets
+
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: connectuser
+      POSTGRES_PASSWORD: connectpass
+      POSTGRES_DB: demo
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./initdb:/docker-entrypoint-initdb.d
+
+  connect:
+    image: confluentinc/cp-kafka-connect:7.6.0
+    container_name: kafka-connect
+    depends_on:
+      - kafka
+      - schema-registry
+      - postgres
+    ports:
+      - "8083:8083"
+    environment:
+      CONNECT_BOOTSTRAP_SERVERS: SASL_SSL://kafka:9092
+      CONNECT_REST_PORT: 8083
+      CONNECT_REST_ADVERTISED_HOST_NAME: connect
+      CONNECT_GROUP_ID: "connect-cluster"
+      CONNECT_CONFIG_STORAGE_TOPIC: _connect-configs
+      CONNECT_OFFSET_STORAGE_TOPIC: _connect-offsets
+      CONNECT_STATUS_STORAGE_TOPIC: _connect-status
+      CONNECT_KEY_CONVERTER: org.apache.kafka.connect.storage.StringConverter
+      CONNECT_VALUE_CONVERTER: io.confluent.connect.avro.AvroConverter
+      CONNECT_VALUE_CONVERTER_SCHEMA_REGISTRY_URL: https://schema-registry:8081
+      CONNECT_VALUE_CONVERTER_BASIC_AUTH_CREDENTIALS_SOURCE: USER_INFO
+      CONNECT_VALUE_CONVERTER_BASIC_AUTH_USER_INFO: admin:admin-secret
+
+      # Secure Schema Registry connection
+      CONNECT_SCHEMA_REGISTRY_URL: https://schema-registry:8081
+      CONNECT_SCHEMA_REGISTRY_SSL_TRUSTSTORE_LOCATION: /etc/kafka/secrets/kafka.broker.truststore.jks
+      CONNECT_SCHEMA_REGISTRY_SSL_TRUSTSTORE_PASSWORD: password
+      CONNECT_SCHEMA_REGISTRY_SSL_KEYSTORE_LOCATION: /etc/kafka/secrets/kafka.broker.keystore.jks
+      CONNECT_SCHEMA_REGISTRY_SSL_KEYSTORE_PASSWORD: password
+      CONNECT_SCHEMA_REGISTRY_SSL_KEY_PASSWORD: password
+
+      # Secure Kafka connection
+      CONNECT_SECURITY_PROTOCOL: SASL_SSL
+      CONNECT_SASL_MECHANISM: SCRAM-SHA-512
+      CONNECT_SASL_JAAS_CONFIG: org.apache.kafka.common.security.scram.ScramLoginModule required \
+        username="admin" \
+        password="admin-secret";
+
+      # SSL truststore for Connect
+      CONNECT_SSL_TRUSTSTORE_LOCATION: /etc/kafka/secrets/kafka.broker.truststore.jks
+      CONNECT_SSL_TRUSTSTORE_PASSWORD: password
+      CONNECT_SSL_KEYSTORE_LOCATION: /etc/kafka/secrets/kafka.broker.keystore.jks
+      CONNECT_SSL_KEYSTORE_PASSWORD: password
+      CONNECT_SSL_KEY_PASSWORD: password
+
+      # Internal topics replication
+      CONNECT_CONFIG_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_OFFSET_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_STATUS_STORAGE_REPLICATION_FACTOR: 1
+
+      # Plugin path
+      CONNECT_PLUGIN_PATH: /usr/share/java,/etc/kafka-connect/jars
+
+    volumes:
+      - ./secrets:/etc/kafka/secrets
+      - ./connect-plugins:/etc/kafka-connect/jars
+```
+### 🧾 Folder Structure Recap
+```angular2html
+.
+├── docker-compose.yml
+├── config/
+│   ├── server_jaas.conf
+│   ├── client.properties
+│   ├── producer1.properties
+│   └── consumer1.properties
+├── secrets/              # SSL keys & truststores
+│   ├── kafka.broker.keystore.jks
+│   ├── kafka.broker.truststore.jks
+│   └── ...
+├── connect-plugins/      # JDBC connector JARs
+│   ├── kafka-connect-jdbc-*.jar
+│   └── postgresql-*.jar
+└── initdb/               # SQL to create demo table
+    └── init.sql
+```
+### 🧩 1. Download Kafka Connect JDBC + PostgreSQL Drivers
+Place the following JARs into `./connect-plugins/`: 
+
+* [Confluent Kafka Connect JDBC](https://www.confluent.io/hub/confluentinc/kafka-connect-jdbc)
+* [PostgreSQL JDBC driver](https://jdbc.postgresql.org/download/)
+
+For example:
+```
+connect-plugins/
+├── kafka-connect-jdbc-10.7.4.jar
+└── postgresql-42.7.3.jar
+```
+### 🧩 2. Initialize PostgreSQL Database
+>initdb/init.sql
+```sql
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50),
+    email VARCHAR(100),
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+INSERT INTO users (name, email) VALUES
+('Alice', 'alice@example.com'),
+('Bob', 'bob@example.com');
+```
+### 🔄 3. Start Everything
+
+`docker compose up -d`
+
+### 🔌 4. Create a Secure JDBC Source Connector
+
+Run this from your host (or inside the `connect` container):
+```shell
+curl -k -X POST https://localhost:8083/connectors \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "jdbc-postgres-source",
+    "config": {
+      "connector.class": "io.confluent.connect.jdbc.JdbcSourceConnector",
+      "connection.url": "jdbc:postgresql://postgres:5432/demo?user=connectuser&password=connectpass",
+      "mode": "incrementing",
+      "incrementing.column.name": "id",
+      "topic.prefix": "postgres-",
+      "poll.interval.ms": 10000,
+      "tasks.max": 1,
+      "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+      "value.converter": "io.confluent.connect.avro.AvroConverter",
+      "value.converter.schema.registry.url": "https://schema-registry:8081",
+      "value.converter.basic.auth.credentials.source": "USER_INFO",
+      "value.converter.basic.auth.user.info": "admin:admin-secret"
+    }
+  }'
+```
+### 🔍 5. Verify Connector and Data Flow
+List active connectors:
+```shell
+curl -k https://localhost:8083/connectors
+```
+You should see:
+```json
+["jdbc-postgres-source"]
+```
+Now check messages from Kafka:
+```shell
+docker exec -it kafka-client bash
+kafka-console-consumer \
+  --bootstrap-server kafka:9092 \
+  --topic postgres-users \
+  --from-beginning \
+  --consumer.config /etc/kafka/client.properties
+```
+You’ll see Avro records representing your users table data 🎉
+
+###  ✅ Security Summary
+
+| Component       | Protocol         | Auth          | Description          |
+| --------------- | ---------------- | ------------- | -------------------- |
+| Kafka           | SASL_SSL         | SCRAM-SHA-512 | Core message broker  |
+| Schema Registry | HTTPS + SASL_SSL | SCRAM-SHA-512 | Manages Avro schemas |
+| Kafka Connect   | SASL_SSL + HTTPS | SCRAM-SHA-512 | Secure ingestion     |
+| PostgreSQL      | Local            | Password auth | Data source          |
+
+
+
+
+
+
+
+
 
 
 

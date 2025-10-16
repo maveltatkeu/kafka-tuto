@@ -5,9 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5abbfd2f-6738-4b4e-9443-082176c193c7" name="Changes" comment="instructions">
-      <change afterPath="$PROJECT_DIR$/kafka-certs/Docker-compose-secured-Kafka.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Kafka-Connect/avro/student.avsc" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Kafka-Connect/connectors/jdbc-postgres-source.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Kafka-Connect/docker-compose.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Kafka-Connect/initdb/init.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Kafka-Connect/student-producer/src/main/java/com/kafka/sample/studentproducer/KafkaProducerConfig.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Kafka-Connect/student-producer/src/main/java/com/kafka/sample/studentproducer/Student.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Kafka-Connect/student-producer/src/main/java/com/kafka/sample/studentproducer/StudentController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Kafka-Connect/student-producer/src/main/java/com/kafka/sample/studentproducer/StudentProducer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Kafka-Connect/student-producer/src/main/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/secure-kafka-stack.zip" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/secure-kafka-stack/student-producer/src/main/java/com/example/producer/StudentProducer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/kafka-certs/Configuration du Cluster Kafka Sécurisé.md" beforeDir="false" afterPath="$PROJECT_DIR$/kafka-certs/Configuration du Cluster Kafka Sécurisé.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/kafka-certs/Docker-compose-secured-Kafka.md" beforeDir="false" afterPath="$PROJECT_DIR$/kafka-certs/Docker-compose-secured-Kafka.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -74,14 +84,14 @@
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/mavel.tatkeu.mbiakop/OneDrive - Accenture/Documents/PROJECTS/Kafka/kafka-tuto/kafka-certs",
+    "last_opened_file_path": "C:/Users/mavel.tatkeu.mbiakop/OneDrive - Accenture/Documents/PROJECTS/Kafka/kafka-tuto",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "run.configurations.included.in.services": "true",
-    "settings.editor.selected.configurable": "editor.preferences.fonts.default",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -92,11 +102,11 @@
       <recent name="org.example.kafkaretry.model" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto" />
       <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\kafka-certs" />
       <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\consumer\src\main\java\com\partenairedecode\consumer" />
       <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\consumer\src\main\resources" />
       <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\producer\src\main\resources" />
-      <recent name="C:\Users\mavel.tatkeu.mbiakop\OneDrive - Accenture\Documents\PROJECTS\Kafka\kafka-tuto\kafka-retry\src\main\java\org\example\kafkaretry" />
     </key>
   </component>
   <component name="RunDashboard">
@@ -107,19 +117,6 @@
         <option value="QuarkusRunConfigurationType" />
         <option value="SpringBootApplicationConfigurationType" />
       </set>
-    </option>
-    <option name="configurationStatuses">
-      <map>
-        <entry key="SpringBootApplicationConfigurationType">
-          <value>
-            <map>
-              <entry key="ConsumerApplication" value="STOPPED" />
-              <entry key="KafkaApplication" value="STOPPED" />
-              <entry key="ProducerApplication" value="STOPPED" />
-            </map>
-          </value>
-        </entry>
-      </map>
     </option>
   </component>
   <component name="RunManager" selected="Spring Boot.ProducerApplication">
@@ -169,7 +166,7 @@
       <updated>1756798758713</updated>
       <workItem from="1756798759933" duration="10274000" />
       <workItem from="1760031178121" duration="7494000" />
-      <workItem from="1760068490418" duration="23112000" />
+      <workItem from="1760068490418" duration="35100000" />
     </task>
     <task id="LOCAL-00001" summary="instructions">
       <option name="closed" value="true" />
@@ -179,7 +176,15 @@
       <option name="project" value="LOCAL" />
       <updated>1760248138688</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="instructions">
+      <option name="closed" value="true" />
+      <created>1760282252496</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1760282252496</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

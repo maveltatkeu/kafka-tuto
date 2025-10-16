@@ -1,0 +1,1 @@
+Place the kafka-connect-jdbc JAR and PostgreSQL JDBC driver here (e.g., kafka-connect-jdbc-<version>.jar and postgresql-<version>.jar).

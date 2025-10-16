@@ -1,0 +1,13 @@
+{
+  "namespace": "com.example.avro",
+  "type": "record",
+  "name": "Student",
+  "fields": [
+    {"name": "id", "type": "int"},
+    {"name": "name", "type": "string"},
+    {"name": "email", "type": "string"},
+    {"name": "major", "type": ["null", "string"], "default": null},
+    {"name": "gpa", "type": ["null", {"type":"double"}], "default": null},
+    {"name": "created_at", "type": ["null", "string"], "default": null}
+  ]
+}

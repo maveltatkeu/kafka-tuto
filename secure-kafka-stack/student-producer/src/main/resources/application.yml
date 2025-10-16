@@ -1,0 +1,19 @@
+spring:
+  kafka:
+    bootstrap-servers: kafka:9092
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: SCRAM-SHA-512
+      sasl.jaas.config: org.apache.kafka.common.security.scram.ScramLoginModule required username="appuser" password="apppass";
+      ssl.truststore.location: /etc/kafka/secrets/kafka.broker.truststore.jks
+      ssl.truststore.password: password
+      ssl.keystore.location: /etc/kafka/secrets/kafka.broker.keystore.jks
+      ssl.keystore.password: password
+      ssl.key.password: password
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+      properties:
+        schema.registry.url: https://schema-registry:8081
+        basic.auth.credentials.source: USER_INFO
+        basic.auth.user.info: admin:admin-secret
