@@ -1,0 +1,59 @@
+# Configuration du Cluster Kafka
+spring:
+  kafka:
+    # Adresse de tes brokers sécurisés (port TLS)
+    bootstrap-servers: broker1:9093,broker2:9093,broker3:9093
+    
+    # ----------------------------------------------------
+    # Configuration du Client Kafka (Commune aux deux applications)
+    # ----------------------------------------------------
+    properties:
+      # Active les protocoles SSL et SASL
+      security.protocol: SASL_SSL
+      
+      # Configuration du Truststore pour le côté TLS
+      ssl:
+        trust-store-location: file:/path/to/client.truststore.jks # Chemin vers le Truststore de l'application
+        trust-store-password: mon_mot_de_passe_truststore
+
+      # Configuration de l'Authentification SASL (SCRAM)
+      sasl:
+        mechanism: SCRAM-SHA-512
+        # Configuration JAAS (Login Module)
+        jaas:
+          config: |
+            org.apache.kafka.common.security.scram.ScramLoginModule required
+            username="<USERNAME_PLACEHOLDER>"
+            password="<PASSWORD_PLACEHOLDER>";
+
+    # ----------------------------------------------------
+    # Configuration SPÉCIFIQUE au PRODUCTEUR
+    # ----------------------------------------------------
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # L'utilisateur SCRAM pour l'écriture
+      properties:
+        sasl:
+          jaas:
+            config: |
+              org.apache.kafka.common.security.scram.ScramLoginModule required
+              username="producer_user"
+              password="prod-secret";
+
+    # ----------------------------------------------------
+    # Configuration SPÉCIFIQUE au CONSOMMATEUR
+    # ----------------------------------------------------
+    consumer:
+      group-id: my-consumer-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # L'utilisateur SCRAM pour la lecture
+      properties:
+        sasl:
+          jaas:
+            config: |
+              org.apache.kafka.common.security.scram.ScramLoginModule required
+              username="consumer_user"
+              password="cons-secret";
